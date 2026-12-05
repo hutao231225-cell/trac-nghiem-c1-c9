@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Security+ - 45 câu (C1-C9)</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+    padding: 28px 24px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(37,99,235,0.25);
+  }
+  header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  header p { opacity: 0.9; font-size: 0.95rem; }
+  .progress-wrap {
+    background: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+  }
+  .progress-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #22c55e);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .q-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s;
+  }
+  .q-card.correct { border-color: var(--success); background: #f0fdf4; }
+  .q-card.wrong { border-color: var(--danger); background: #fef2f2; }
+  .q-num {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; }
+  .options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .options label:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .options input { margin-top: 4px; accent-color: var(--primary); transform: scale(1.15); }
+  .options .opt-text { flex: 1; }
+  .result-badge {
+    display: none;
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .q-card.correct .result-badge { display: block; background: #dcfce7; color: #166534; }
+  .q-card.wrong .result-badge { display: block; background: #fee2e2; color: #991b1b; }
+  .explain {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #94a3b8;
+  }
+  .q-card.correct .explain, .q-card.wrong .explain { display: block; }
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 28px 0 40px;
+    justify-content: center;
+  }
+  button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  button:hover { transform: translateY(-2px); }
+  #btn-submit {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+  }
+  #btn-reset {
+    background: white;
+    color: var(--text);
+    border: 1px solid #cbd5e1;
+  }
+  #score-box {
+    display: none;
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+  #score-box.show { display: block; }
+  #score-box h2 { font-size: 1.8rem; margin-bottom: 8px; }
+  #score-box .big { font-size: 3rem; font-weight: 800; color: var(--primary); }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 20px; }
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    header h1 { font-size: 1.3rem; }
+    .q-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🛡️ Ôn tập Security+ – 45 câu</h1>
+    <p>Câu hỏi chỉ có trong C1-C9 (không có trong C5-C9) • Dịch tiếng Việt • Thuật ngữ quan trọng giữ tiếng Anh</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div style="display:flex;justify-content:space-between;font-size:0.9rem;">
+      <span>Tiến độ trả lời</span>
+      <span id="progress-text">0 / 45</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div id="score-box">
+    <h2>Kết quả của bạn</h2>
+    <div class="big" id="score-num">0</div>
+    <p id="score-desc"></p>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="actions">
+    <button id="btn-submit" onclick="submitQuiz()">Nộp bài &amp; Xem đáp án</button>
+    <button id="btn-reset" onclick="resetQuiz()">Làm lại từ đầu</button>
+  </div>
+
+  <footer>Ôn tập CompTIA Security+ • C1-C9 exclusive questions</footer>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "Cấu hình Active/Passive có ảnh hưởng đến yếu tố nào trong CIA triad?",
+    opts: ["A. Confidentiality (Tính bảo mật)", "B. Integrity (Tính toàn vẹn)", "C. Availability (Tính sẵn sàng)", "D. Non-repudiation (Chống chối bỏ)"],
+    ans: "C",
+    exp: "Active/Passive (failover) dùng để đảm bảo Availability khi thiết bị chính bị lỗi."
+  },
+  {
+    q: "Công ty lưu file dữ liệu kế toán nhạy cảm trên file share. Hệ thống dùng service account accounting-svc. Dữ liệu được bảo vệ bằng Full Disk Encryption, quyền NTFS Users = Read Only, Share permission accounting-svc = Read Only. Dữ liệu vẫn còn rủi ro nào?",
+    opts: ["A. Khai thác truy cập console local và lấy dữ liệu", "B. Đánh cắp ổ cứng vật lý dẫn đến lộ Confidentiality", "C. Exfiltration từ xa bằng domain credentials", "D. Lộ dữ liệu do Share permission quá rộng"],
+    ans: "A",
+    exp: "Full Disk Encryption bảo vệ khi mất ổ cứng. Quyền chỉ Read Only nên không excessive. Vẫn rủi ro nếu ai đó ngồi trực tiếp tại console (đã login thì data được decrypt)."
+  },
+  {
+    q: "Khi lắp server mới trong datacenter lớn, việc đặt server đúng vị trí trong rack quan trọng nhất để duy trì Availability vì lý do nào?",
+    opts: ["A. Để nhìn thấy đèn status indicator", "B. Để tuân thủ tiêu chuẩn cable management", "C. Để hệ thống chữa cháy hoạt động hiệu quả hơn", "D. Để đảm bảo luồng khí (air flow) ổn định"],
+    ans: "D",
+    exp: "Vị trí server ảnh hưởng trực tiếp đến airflow (hot aisle / cold aisle), tránh overheating → bảo vệ Availability."
+  },
+  {
+    q: "Vulnerability scanner sử dụng quyền của service đang chạy để đánh giá lỗ hổng tốt hơn trên nhiều tài sản được gọi là:",
+    opts: ["A. Credentialed scan", "B. Non-intrusive scan", "C. Privilege escalation test", "D. Passive scan"],
+    ans: "A",
+    exp: "Credentialed scan dùng credential để quét sâu hơn, phát hiện nhiều lỗ hổng hơn non-credentialed."
+  },
+  {
+    q: "Admin muốn bảo vệ dữ liệu trên mobile device dùng trong kho. Khi thiết bị rời khỏi kho thì container bảo mật phải tự động bị hủy. Cần triển khai những gì? (Chọn 2)",
+    opts: ["A. Geofencing", "B. Remote wipe", "C. Near-field communication (NFC)", "D. Push notification services", "E. Containerization"],
+    ans: "A, E",
+    exp: "Geofencing phát hiện khi rời khu vực → kích hoạt xóa. Containerization tạo container độc lập có thể hủy."
+  },
+  {
+    q: "Ngân hàng yêu cầu teller phải có manager duyệt khi mở tài khoản mới. Audit phát hiện teller vẫn tự mở tài khoản. Để Separation of Duties thật sự, ngân hàng nên:",
+    opts: ["A. Yêu cầu 2 password khác nhau của 2 người", "B. Dùng Role-Based Access Control (RBAC)", "C. Để người khác (không phải teller) xử lý việc mở tài khoản mới", "D. Dùng Rule-Based Access Control"],
+    ans: "C",
+    exp: "Separation of Duties thật sự nghĩa là nhiệm vụ phải do người có role khác thực hiện."
+  },
+  {
+    q: "IT department muốn ngăn user cài ứng dụng chưa được kiểm thử. Giải pháp TỐT NHẤT là:",
+    opts: ["A. Job rotation", "B. Least privilege", "C. Account lockout", "D. Antivirus"],
+    ans: "B",
+    exp: "Least privilege: user không có quyền cài phần mềm → ngăn cài app chưa test."
+  },
+  {
+    q: "Admin review image chuẩn của VM, thấy nhiều account sẽ không dùng trong production. Cách khắc phục là:",
+    opts: ["A. Mandatory Access Control (MAC)", "B. Disable remote login", "C. Host hardening", "D. Disabling services"],
+    ans: "C",
+    exp: "Host hardening bao gồm vô hiệu hóa account không dùng, service không cần, cấu hình an toàn."
+  },
+  {
+    q: "Attacker phát hiện lỗ hổng mới trên ứng dụng enterprise, viết malware mới và cài vào máy nạn nhân để lấy quyền truy cập. Đây là:",
+    opts: ["A. Zero-day exploit", "B. Remote code execution", "C. Session hijacking", "D. Command injection"],
+    ans: "A",
+    exp: "Zero-day: lỗ hổng mới chưa được biết/patch, attacker khai thác ngay."
+  },
+  {
+    q: "Web application được cấu hình để nhắm vào trình duyệt và cho phép truy cập tài khoản ngân hàng để chuyển tiền ra nước ngoài. Đây là tấn công nào?",
+    opts: ["A. SQL injection", "B. Header manipulation", "C. Cross-site scripting (XSS)", "D. Flash cookie exploitation"],
+    ans: "C",
+    exp: "XSS chạy mã độc trên trình duyệt nạn nhân, thường dùng để đánh cắp session hoặc thực hiện giao dịch."
+  },
+  {
+    q: "Điểm khác biệt chính giữa Vishing và Phishing là gì?",
+    opts: ["A. Phishing dùng để đánh cắp danh tính", "B. Vishing cần biết thông tin về mục tiêu", "C. Vishing thực hiện qua dịch vụ điện thoại (telephony)", "D. Phishing là một dạng social engineering"],
+    ans: "C",
+    exp: "Vishing = Voice phishing, thực hiện bằng cuộc gọi điện thoại."
+  },
+  {
+    q: "Audit phát hiện một thành viên firewall team vừa request, vừa approve, vừa implement rule mới. Audit team sẽ khuyến nghị:",
+    opts: ["A. Discretionary Access Control (DAC)", "B. Separation of Duties policy", "C. Least privilege", "D. Mandatory Access Control (MAC)"],
+    ans: "B",
+    exp: "Một người làm cả request – approve – implement → vi phạm Separation of Duties."
+  },
+  {
+    q: "Chính sách công ty yêu cầu dùng Passphrase thay vì password. Technical control nào BẮT BUỘC phải có để hỗ trợ passphrase?",
+    opts: ["A. Reuse", "B. Length", "C. History", "D. Complexity"],
+    ans: "B",
+    exp: "Passphrase thường dài hơn → policy phải cho phép độ dài lớn (Length)."
+  },
+  {
+    q: "Help desk nhận nhiều cảnh báo đổi password từ phòng kế toán, xảy ra nhiều lần trong cùng một ngày. Control nào nên triển khai?",
+    opts: ["A. Password Reuse", "B. Password complexity", "C. Password History", "D. Password Minimum age"],
+    ans: "D",
+    exp: "Password Minimum Age ngăn user đổi password liên tục trong ngày (thường để bypass history)."
+  },
+  {
+    q: "Ứng dụng web chỉ cho phép chữ cái trong comment field, nhưng attacker vẫn SQL injection bằng ký tự đặc biệt. Lập trình viên đã thất bại ở đâu?",
+    opts: ["A. Revision control system", "B. Client-side exception handling", "C. Server-side validation", "D. Server hardening"],
+    ans: "C",
+    exp: "Client-side validation dễ bị bypass. Phải validate ở server-side."
+  },
+  {
+    q: "Sau assessment phát hiện: (1) User tự thay đổi cấu hình không qua IT, (2) Mạng chậm vì social media, (3) User truy cập share ngoài need-to-know. Vulnerability nào tồn tại? (Chọn 2)",
+    opts: ["A. Poorly trained users", "B. Misconfigured WAP settings", "C. Undocumented assets", "D. Improperly configured accounts", "E. Vulnerable business processes"],
+    ans: "A, D",
+    exp: "User thay đổi config + truy cập vượt quyền → poorly trained users và improperly configured accounts."
+  },
+  {
+    q: "Dữ liệu công ty bị đánh cắp vì attacker khai thác data transport protections. Nguyên nhân khả dĩ nhất?",
+    opts: ["A. Resource exhaustion trên VPN concentrator", "B. Weak SSL cipher strength", "C. Improper input handling trên FTP", "D. Race condition trên packet inspection firewall"],
+    ans: "B",
+    exp: "Data transport protections → SSL/TLS. Weak cipher dễ bị phá."
+  },
+  {
+    q: "CIO thấy tin lỗ hổng nghiêm trọng trên công nghệ công ty đang dùng. Muốn biết lỗ hổng có tồn tại trong tổ chức và mức độ thiệt hại. Cách nào TỐT NHẤT?",
+    opts: ["A. Penetration test", "B. Vulnerability scan", "C. Active reconnaissance", "D. Patching assessment report"],
+    ans: "B",
+    exp: "Vulnerability scan nhanh chóng kiểm tra version có lỗ hổng đã biết hay không."
+  },
+  {
+    q: "Kết quả vulnerability scan: Server101 (Internet-facing web server) bị buffer overflow. Server001 (internal HR) cũng bị. Ưu tiên xử lý server nào trước nếu lo ngại external attacker?",
+    opts: ["A. Server001", "B. Server101", "C. Server201", "D. Server301"],
+    ans: "B",
+    exp: "Server101 là Internet-facing + có lỗ hổng nghiêm trọng → ưu tiên cao nhất."
+  },
+  {
+    q: "Scan báo \"Apache 2.2.20 có thể bị mod_cgi exploit\". Admin kiểm tra thấy mod_cgi không được enable. Đây là:",
+    opts: ["A. Threat", "B. Risk", "C. False negative", "D. False positive"],
+    ans: "D",
+    exp: "Scanner báo lỗ hổng nhưng module không bật → False Positive."
+  },
+  {
+    q: "Log: GET /process.php?input=change;cd%20../../../etc;cat%20shadow\nTấn công đang được thực hiện là:",
+    opts: ["A. Command injection", "B. Password attack", "C. Buffer overflow", "D. Cross-site scripting (XSS)"],
+    ans: "A",
+    exp: "Chuỗi ;cd ../../../etc;cat shadow là Command Injection."
+  },
+  {
+    q: "Attacker bắt packet giao dịch nạp $20 vào gift card, rồi gửi lại packet đó nhiều lần để nạp thêm tiền. Đây là tấn công:",
+    opts: ["A. Integer overflow", "B. Smurf attack", "C. Replay attack", "D. Buffer overflow", "E. Cross-site scripting"],
+    ans: "C",
+    exp: "Replay attack: bắt packet và gửi lại nhiều lần."
+  },
+  {
+    q: "Admin cần đánh giá baseline security posture, báo cáo lỗ hổng thực tế, dùng tài nguyên nội bộ/rẻ, không được làm hỏng hệ thống. Đây là:",
+    opts: ["A. Risk transference", "B. Penetration test", "C. Threat assessment", "D. Vulnerability assessment"],
+    ans: "D",
+    exp: "Vulnerability assessment tìm lỗ hổng, non-destructive, có thể dùng tool nội bộ."
+  },
+  {
+    q: "Muốn test chủ động security posture của hệ thống chưa lên production, không có yêu cầu uptime. Phương pháp nào cho ra báo cáo lỗ hổng thực sự bị khai thác?",
+    opts: ["A. Peer review", "B. Component testing", "C. Penetration testing", "D. Vulnerability testing"],
+    ans: "C",
+    exp: "Penetration testing chủ động khai thác lỗ hổng thật."
+  },
+  {
+    q: "Audit phát hiện nhiều service và desktop thiếu security patch. Assessment nào đã được thực hiện?",
+    opts: ["A. Network mapping", "B. Vulnerability scan", "C. Port scan", "D. Protocol analysis"],
+    ans: "B",
+    exp: "Vulnerability scan phát hiện missing patches."
+  },
+  {
+    q: "Server CPU 100% suốt 24 giờ vì antivirus. Nếu không xử lý có thể xảy ra? (Chọn 2)",
+    opts: ["A. MITM attack", "B. DoS attack", "C. DLL injection", "D. Buffer overflow", "E. Resource exhaustion"],
+    ans: "B, E",
+    exp: "CPU 100% kéo dài → Resource exhaustion và có thể dẫn đến DoS."
+  },
+  {
+    q: "Khách hàng báo nhiều file quan trọng bị mất, nhận tin nhắn đòi tiền để khôi phục. Đây là tấn công:",
+    opts: ["A. Ransomware", "B. Keylogger", "C. Buffer overflow", "D. Rootkit"],
+    ans: "A",
+    exp: "File mất + đòi tiền = Ransomware (crypto-malware)."
+  },
+  {
+    q: "Buffer overflow có thể dẫn đến:",
+    opts: ["A. Mất dữ liệu do thực thi lệnh trái phép", "B. Privilege escalation do TPM override", "C. Giảm độ mạnh key do salt manipulation", "D. Sử dụng lại one-time key"],
+    ans: "A",
+    exp: "Buffer overflow thường dẫn đến thực thi mã tùy ý / crash / mất dữ liệu."
+  },
+  {
+    q: "Analyst theo dõi syslog và thấy log liên quan đến lỗi số nguyên. Khả năng cao đang xảy ra:",
+    opts: ["A. Memory leak", "B. Buffer overflow", "C. Null pointer dereference", "D. Integer overflow"],
+    ans: "D",
+    exp: "Log kiểu này thường liên quan Integer overflow."
+  },
+  {
+    q: "Trong quá trình onboarding, user nhận: Laptop, Secure USB, Hardware OTP token, HDD, Password policy, AUP, HASP key, Cable lock. Thành phần nào thuộc Multifactor Authentication?",
+    opts: ["A. Secure USB drive", "B. Cable lock", "C. Hardware OTP token", "D. HASP key"],
+    ans: "C",
+    exp: "Hardware OTP token = Something you have (yếu tố thứ 2 trong MFA)."
+  },
+  {
+    q: "Quy trình loại bỏ dấu chấm phẩy, dấu gạch ngang, dấu ngoặc kép, dấu phẩy khỏi chuỗi được gọi là:",
+    opts: ["A. Error handling chống program exploitation", "B. Exception handling chống XSRF", "C. Input validation chống SQL injection", "D. Padding chống buffer overflow"],
+    ans: "C",
+    exp: "Loại bỏ ký tự đặc biệt SQL = Input validation chống SQL Injection."
+  },
+  {
+    q: "Analyst nhập dữ liệu ngẫu nhiên vào form web, response trả về loại database và các lệnh SQL chấp nhận. Nên dùng gì để ngăn?",
+    opts: ["A. Application fuzzing", "B. Error handling", "C. Input validation", "D. Pointer dereference"],
+    ans: "B",
+    exp: "Lộ thông tin database/SQL trong error message → cần Error handling tốt (không hiện chi tiết)."
+  },
+  {
+    q: "Ứng dụng bị compromise sau khi nhận malformed data từ web form. Biện pháp nào ngăn chặn tốt nhất?",
+    opts: ["A. Input validation", "B. Proxy server", "C. Stress testing", "D. Encoding"],
+    ans: "A",
+    exp: "Malformed data → Input validation sẽ chặn."
+  },
+  {
+    q: "Penetration tester chiếm quyền root trên nhiều web server nhờ lỗ hổng SMTP, POP, DNS, FTP, Telnet, IMAP. Khuyến nghị nào tốt nhất?",
+    opts: ["A. Dùng Honeypot", "B. Disable unnecessary services", "C. Implement Transport Layer Security (TLS)", "D. Tăng application event logging"],
+    ans: "B",
+    exp: "Các dịch vụ không cần thiết đang chạy trên web server → Disable unnecessary services."
+  },
+  {
+    q: "Tổ chức yêu cầu vân tay để truy cập ứng dụng. Muốn thêm Multifactor Authentication. Nên triển khai gì?",
+    opts: ["A. Camera nhận diện khuôn mặt (facial recognition)", "B. Cho user ký tên tự nhiên (signature)", "C. Quét hình học lòng bàn tay (palm geometry)", "D. Iris recognition"],
+    ans: "B",
+    exp: "Fingerprint đã là biometric (something you are). Cần thêm yếu tố khác loại. Signature = something you do."
+  },
+  {
+    q: "Auditor phát hiện hệ thống access control có thể chấp nhận sai người không được phép (false acceptance). Hệ thống nào đang được review?",
+    opts: ["A. Password-based", "B. Biometric-based", "C. Location-based", "D. Certificate-based"],
+    ans: "B",
+    exp: "False Acceptance Rate (FAR) là đặc trưng của hệ thống Biometric."
+  },
+  {
+    q: "Kỹ thuật viên cần hệ thống chỉ xác thực bằng username/password khi user đăng nhập từ máy trong tòa nhà văn phòng. Từ nơi khác phải bị từ chối. Phải triển khai:",
+    opts: ["A. Dual factor authentication", "B. Transitive authentication", "C. Single factor authentication", "D. Biometric authentication"],
+    ans: "C",
+    exp: "Chỉ dùng username/password (single factor) + kiểm tra location (location không phải authentication factor thêm)."
+  },
+  {
+    q: "Log cho thấy đang dùng Telnet (truyền plaintext). Network admin nên làm gì để bảo vệ dữ liệu?",
+    opts: ["A. Configure port security", "B. Disable Telnet và enable SSH", "C. Configure AAA server", "D. Disable password và enable RSA authentication"],
+    ans: "B",
+    exp: "Telnet truyền plaintext → Disable Telnet, bật SSH."
+  },
+  {
+    q: "Khi tạo request cho certificate x.509 mới để bảo mật website, hashing algorithm nào phù hợp nhất?",
+    opts: ["A. RC4", "B. MD5", "C. HMAC", "D. SHA"],
+    ans: "D",
+    exp: "SHA (SHA-256 trở lên) là thuật toán hash phù hợp cho certificate hiện nay. MD5 đã yếu."
+  },
+  {
+    q: "Audit phát hiện DBA vừa chịu trách nhiệm thay đổi database vừa audit log backup. Phương pháp access control nào giảm thiểu tốt nhất?",
+    opts: ["A. Time of day restrictions", "B. Principle of least privilege", "C. Role-Based Access Control (RBAC)", "D. Separation of Duties"],
+    ans: "D",
+    exp: "DBA vừa làm vừa audit → Separation of Duties."
+  },
+  {
+    q: "Attacker dùng public Internet database để enumerate và tìm hiểu mục tiêu. Đây là khái niệm penetration testing nào?",
+    opts: ["A. Reconnaissance", "B. Initial exploitation", "C. Pivoting", "D. Vulnerability scanning", "E. White box testing"],
+    ans: "A",
+    exp: "Dùng public database (WHOIS, DNS...) = Reconnaissance (passive)."
+  },
+  {
+    q: "Ann được yêu cầu thực hiện fuzz-based testing trên ứng dụng công ty. Cô sẽ làm gì?",
+    opts: ["A. Nhập dữ liệu ngẫu nhiên hoặc invalid để cố làm ứng dụng lỗi", "B. Làm việc với developer để loại bỏ horizontal privilege escalation", "C. Kiểm tra backdoor do developer để lại", "D. Hash ứng dụng để tránh false positive trên HIPS"],
+    ans: "A",
+    exp: "Fuzzing = đưa dữ liệu ngẫu nhiên/invalid để tìm crash/bug."
+  },
+  {
+    q: "Hàm asymmetric nào tạo key mới và riêng biệt mỗi lần chạy?",
+    opts: ["A. RSA", "B. DSA", "C. DHE (Diffie-Hellman Ephemeral)", "D. HMAC", "E. PBKDF2"],
+    ans: "C",
+    exp: "DHE tạo key mới mỗi lần (forward secrecy)."
+  },
+  {
+    q: "Trong thiết kế ứng dụng, team dùng LDAP module cho Single Sign-On với access control database. Đây là ví dụ của:",
+    opts: ["A. Application control", "B. Data in-transit", "C. Identification", "D. Authentication"],
+    ans: "D",
+    exp: "LDAP dùng để xác thực (Authentication) người dùng với database quyền."
+  },
+  {
+    q: "Admin muốn chính sách toàn công ty cho phép data owner tự quản lý và enforce access control rule trên tài nguyên. Nên triển khai:",
+    opts: ["A. Mandatory Access Control (MAC)", "B. Discretionary Access Control (DAC)", "C. Role-Based Access Control (RBAC)", "D. Rule-Based Access Control"],
+    ans: "B",
+    exp: "DAC: data owner tự quyết định quyền truy cập tài nguyên của mình."
+  }
+];
+
+const quizEl = document.getElementById('quiz');
+let answered = 0;
+
+function render() {
+  quizEl.innerHTML = '';
+  questions.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q' + i;
+    let optsHtml = item.opts.map((o, j) => {
+      const val = o.charAt(0);
+      return `<label><input type="radio" name="q${i}" value="${val}" onchange="updateProgress()"><span class="opt-text">${o}</span></label>`;
+    }).join('');
+    // multi-answer support (A, E)
+    if (item.ans.includes(',')) {
+      optsHtml = item.opts.map((o, j) => {
+        const val = o.charAt(0);
+        return `<label><input type="checkbox" name="q${i}" value="${val}" onchange="updateProgress()"><span class="opt-text">${o}</span></label>`;
+      }).join('');
+    }
+    card.innerHTML = `
+      <span class="q-num">Câu ${i+1}</span>
+      <div class="q-text">${item.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="result-badge"></div>
+      <div class="explain"></div>
+    `;
+    quizEl.appendChild(card);
+  });
+}
+
+function updateProgress() {
+  let count = 0;
+  questions.forEach((_, i) => {
+    const inputs = document.querySelectorAll(`input[name="q${i}"]:checked`);
+    if (inputs.length > 0) count++;
+  });
+  answered = count;
+  document.getElementById('progress-text').textContent = `${count} / 45`;
+  document.getElementById('progress-fill').style.width = (count / 45 * 100) + '%';
+}
+
+function submitQuiz() {
+  let score = 0;
+  questions.forEach((item, i) => {
+    const card = document.getElementById('q' + i);
+    const inputs = document.querySelectorAll(`input[name="q${i}"]:checked`);
+    let userAns = Array.from(inputs).map(inp => inp.value).sort().join(', ');
+    const correct = item.ans.split(', ').sort().join(', ');
+    const badge = card.querySelector('.result-badge');
+    const expl = card.querySelector('.explain');
+    expl.textContent = 'Giải thích: ' + item.exp;
+
+    if (userAns === correct) {
+      score++;
+      card.classList.add('correct');
+      card.classList.remove('wrong');
+      badge.textContent = '✓ Đúng – Đáp án: ' + item.ans;
+    } else {
+      card.classList.add('wrong');
+      card.classList.remove('correct');
+      badge.textContent = '✗ Sai – Đáp án đúng: ' + item.ans + (userAns ? ' (Bạn chọn: ' + userAns + ')' : ' (Bạn chưa chọn)');
+    }
+  });
+
+  const box = document.getElementById('score-box');
+  box.classList.add('show');
+  document.getElementById('score-num').textContent = score + ' / 45';
+  let msg = '';
+  const pct = Math.round(score / 45 * 100);
+  if (pct >= 90) msg = 'Xuất sắc! Bạn đã nắm rất vững kiến thức.';
+  else if (pct >= 75) msg = 'Tốt! Chỉ cần ôn thêm một chút nữa.';
+  else if (pct >= 60) msg = 'Khá. Hãy xem lại các câu sai.';
+  else msg = 'Cần ôn lại nhiều hơn. Đừng nản nhé!';
+  document.getElementById('score-desc').textContent = msg + ` (${pct}%)`;
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  document.querySelectorAll('input').forEach(i => i.checked = false);
+  document.querySelectorAll('.q-card').forEach(c => {
+    c.classList.remove('correct', 'wrong');
+  });
+  document.getElementById('score-box').classList.remove('show');
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+</script>
+</body>
+</html>
